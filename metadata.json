@@ -1,0 +1,6 @@
+{
+  "name": "Bhagwati Dental Clinic",
+  "description": "Gentle, modern dental care in Haridwar, Uttarakhand. Explore treatments, live Google Maps location, hours, patient reviews, and request an appointment online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

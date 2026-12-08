@@ -1,0 +1,385 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design tokens — "porcelain & brass": a warm, editorial clinic palette.
+   Fine porcelain paper, deep pine ink, brass accents, hairline rules.
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-porcelain: #faf7f2;
+  --color-porcelain-deep: #f2ebe0;
+  --color-porcelain-soft: #f6f1e9;
+  --color-ink: #14201f;
+  --color-ink-soft: #40514f;
+  --color-muted: #6c7a77;
+  --color-pine: #0c4f48;
+  --color-pine-deep: #073b36;
+  --color-pine-soft: #e3eee9;
+  --color-brass: #b0813f;
+  --color-brass-soft: #ecdfc7;
+  --color-line: #e4dccf;
+  --color-line-strong: #d5c9b6;
+}
+
+@layer base {
+  /* Predictable sizing everywhere: no border/padding blowouts. */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-porcelain);
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 5.5rem;
+    /* Stop any stray wide child from turning the whole page sideways. */
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--color-porcelain);
+    overflow-x: clip;
+    max-width: 100%;
+    /* Long words/URLs wrap instead of widening the viewport. */
+    overflow-wrap: break-word;
+    /* Keep vertical scrolling smooth but never chain into sideways panning. */
+    overscroll-behavior-x: none;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background: var(--color-brass-soft);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline-color: var(--color-pine);
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+/* Tablet / touch ergonomics ------------------------------------------------
+   1. Coarse pointers get a 44px minimum hit target on every real control.
+      Small inline links are excluded so text stays inline.
+   2. Tablets use iOS Safari, which zooms the page when a form field with a
+      font-size below 16px receives focus. Keep inputs legible and stopped
+      from zooming on tablet-sized viewports. */
+@media (pointer: coarse) {
+  button:not(:disabled),
+  [role='tab'],
+  [role='button'] {
+    min-height: 44px;
+  }
+
+  input:not([type='hidden']),
+  select {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 1023px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Layout & typography primitives ------------------------------------------ */
+.shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+.section {
+  padding-block: clamp(3.25rem, 7vw, 7rem);
+  /* Decorative blur/arch shapes and slide-in reveals must never widen the page. */
+  overflow-x: clip;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.eyebrow--bare::before {
+  display: none;
+}
+
+.display-xl {
+  font-size: clamp(2.35rem, 5.2vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 120, 'SOFT' 20;
+}
+
+.display-lg {
+  font-size: clamp(1.85rem, 3.4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  font-weight: 500;
+}
+
+.display-em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-pine);
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--color-ink-soft);
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--color-line-strong),
+    color-mix(in srgb, var(--color-line-strong) 25%, transparent)
+  );
+}
+
+/* Buttons ----------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--color-pine);
+  color: #fff;
+  box-shadow: 0 14px 30px -18px rgba(7, 59, 54, 0.85);
+}
+
+.btn-primary:hover {
+  background: var(--color-pine-deep);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px -18px rgba(7, 59, 54, 0.9);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--color-pine);
+  color: var(--color-pine);
+  background: #fff;
+}
+
+.btn svg {
+  transition: transform 0.25s ease;
+}
+
+.btn:hover svg {
+  transform: translateX(2px);
+}
+
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--color-pine);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.link-quiet:hover {
+  color: var(--color-pine-deep);
+  text-decoration: underline;
+}
+
+/* Surfaces ---------------------------------------------------------------- */
+.panel {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+
+.panel-warm {
+  background: var(--color-porcelain-soft);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+}
+
+.rule-brass {
+  height: 1px;
+  background: var(--color-brass);
+  opacity: 0.45;
+}
+
+/* Paper grain overlay — fixed, non-interactive, very subtle. */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Decorative arch outline used behind hero imagery. */
+.arch-ring {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-brass) 55%, transparent);
+}
+
+.arch-frame {
+  border-radius: 999px 999px 1.25rem 1.25rem;
+  overflow: hidden;
+}
+
+/* Small caps meta labels */
+.meta-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Scroll reveal ----------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.22, 0.72, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-reveal='in'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Horizontal marquee ribbon — desktop only; phones get a static wrapped list. */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+@media (max-width: 767px) {
+  .marquee {
+    animation: none;
+  }
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Horizontal content slider: keep native scrolling but hide the scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
